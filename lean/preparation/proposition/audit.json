@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j=0 term contributes the full denominator. The j=n−1 term is an empty product, and n=1 gives P₁=1 as in EXAMPLE.",
+      "clause": "full-denominator-polynomial",
+      "conclusion": "Clearing the prefix denominator in each summand leaves its product of remaining factors and gives the displayed unreduced numerator.",
+      "definitions": "Finset.range n lists j from 0 through n−1. Finset.Ico (j + 1) n lists i from j+1 through n−1.",
+      "dependencies": "Mathlib finite sums and products and the integer coefficient map Polynomial.C express the given formula.",
+      "hypotheses": "OEIS starts with a positive n and fixes the full denominator. The target uses these positive inputs when testing membership.",
+      "nonvacuity": "The polynomial is defined for every natural input. Its membership use requires n>0, and the source illustrates the definition at n=1.",
+      "quantifiers": "The family is indexed by every positive natural n. The variable X is a formal indeterminate over the integers.",
+      "scope_and_credit": "Clark Kimberling’s OEIS entry supplies the polynomial in COMMENTS paragraph 1. The frozen clause spells out the numerator directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the denominator has no factors and the sole numerator summand is one, agreeing with the source’s first example.",
+      "clause": "empty-product-and-pre-cancellation",
+      "conclusion": "The last reciprocal contributes one after clearing the full denominator. Each other term contributes its complete uncancelled tail.",
+      "definitions": "Finset.Ico n n is empty. A product over the empty finset is one in the integer polynomial ring.",
+      "dependencies": "Mathlib finite product semantics supply the multiplicative identity in ℤ[X]. The expression is evaluated in that ring.",
+      "hypotheses": "The source fixes the full denominator before forming its numerator. The frozen polynomial directly uses the corresponding tail products.",
+      "nonvacuity": "The empty interval occurs at j=n−1 for every positive n, so the convention is active at each source index.",
+      "quantifiers": "The convention applies to all empty products in the family, in particular the last one for each positive n.",
+      "scope_and_credit": "The frozen sentence explicates the full denominator in OEIS COMMENTS paragraph 1 and the case n=1 in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The membership test excludes zero. At n=1 the first source polynomial equals one and has primitive coefficients.",
+      "clause": "primitive-selection",
+      "conclusion": "The range condition has both directions. Each positive-index term is an eligible value, and every eligible positive n appears.",
+      "definitions": "Polynomial.IsPrimitive over ℤ expresses gcd one for all integer coefficients. A is represented in Lean by the right-hand side of the range biconditional.",
+      "dependencies": "The selection uses Mathlib’s IsPrimitive and the frozen sourcePolynomial. Membership is defined directly in terms of the coefficients.",
+      "hypotheses": "The sequence requires n>0 and tests the polynomial over the full denominator specified by the source.",
+      "nonvacuity": "The source gives one and three as members. The first target conjunct separately requires an exact enumeration to exist.",
+      "quantifiers": "For each natural n the positive-index range test is equivalent to n being positive with primitive numerator.",
+      "scope_and_credit": "The OEIS NAME defines the set by relatively prime coefficients. EXAMPLE makes clear that the gcd is taken over the entire coefficient list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary a(0)=0 is outside A and outside the positive-index range. The source example gives a(1)=1 and a(2)=3.",
+      "clause": "one-based-exact-increasing-enumeration",
+      "conclusion": "Strict monotonicity and the range biconditional give an increasing enumeration of precisely the eligible source values.",
+      "definitions": "StrictMono makes the enumeration strictly increasing. The value at index zero is fixed to zero to encode the one-based sequence in Lean.",
+      "dependencies": "StrictMono, natural order and the IsPrimitive predicate encode the sequence. The separate existence conjunct requires its construction.",
+      "hypotheses": "The range biconditional counts only positive source indices and requires the associated values to lie in the positive primitive set.",
+      "nonvacuity": "The first target conjunct supplies a witness to IsSourceSequence, giving the universal factorization law a nonempty domain of enumerations.",
+      "quantifiers": "A sequence is a function ℕ → ℕ. For every natural value, the range condition tests existence of a positive index at which it occurs.",
+      "scope_and_credit": "OEIS DATA, OFFSET and EXAMPLE specify the order and starting index. The zero value is explicitly auxiliary in the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness must enumerate the precise positive range at all indices. A finite list of examples cannot discharge this obligation.",
+      "clause": "enumeration-exists",
+      "conclusion": "The conjunction requires the whole increasing enumeration to exist, in addition to requiring the factorization law for every valid enumeration.",
+      "definitions": "Any witness satisfies the whole IsSourceSequence predicate, including strict increase, auxiliary zero and exact positive range.",
+      "dependencies": "The obligation uses the frozen IsSourceSequence predicate. The Lean statement does not impose a density or asymptotic hypothesis.",
+      "hypotheses": "Existence is unconditional in the target. It requires a witness independently of any choice of sequence or composite term.",
+      "nonvacuity": "The fixed upstream result supplies source_sequence_exists as its first component, exactly the nonvacuity component required by the target.",
+      "quantifiers": "The first conjunct existentially quantifies over functions from the natural numbers to the natural numbers.",
+      "scope_and_credit": "Kurkov’s OEIS comment refers to the one-based source sequence. The frozen target makes its presupposed enumeration an explicit additional obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero, the value one and prime values are excluded by the guards, consistent with the source’s composite-term restriction.",
+      "clause": "all-positive-composite-terms",
+      "conclusion": "Every qualifying term must admit the two-factor conclusion. There is no bounded-index or bounded-value restriction in the target.",
+      "definitions": "Composite is expressed by the pair 1 < a k and ¬ Nat.Prime (a k), in line with the frozen text’s definition.",
+      "dependencies": "The clause uses the frozen IsSourceSequence and Mathlib Nat.Prime. The strict bound excludes zero and one as candidate composite values.",
+      "hypotheses": "The factorization guarantee depends on exact enumeration, a positive index, a term exceeding one and the non-primality of that term.",
+      "nonvacuity": "The source data includes the composite value nine. The first conjunct supplies a valid enumeration across all positive indices.",
+      "quantifiers": "The target quantifies over every admissible a and every natural k with 0<k when a(k) exceeds one and is nonprime.",
+      "scope_and_credit": "“Any composite term” is Kurkov’s dated source wording. The Lean universal quantifier applies it to all legitimate enumerations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both indices exclude one and the auxiliary zero. The two bound constraints permit equal indices.",
+      "clause": "factorization-with-both-indices-over-one",
+      "conclusion": "The required equality is a(k) = a(i)·a(j) with i>1 and j>1. One witness pair suffices, as in the source comment.",
+      "definitions": "Both factors are terms of the same a. Their indices are positive, so the exact range ensures that both values are source members.",
+      "dependencies": "The clause uses multiplication and equality of natural numbers at source indices. Its witnesses are unconstrained by primality or uniqueness.",
+      "hypotheses": "The factorization is required under the admissible enumeration and composite guards. Neither factor index needs to precede the other.",
+      "nonvacuity": "The source gives a(1)=1. The fixed theorem uses the corresponding fact for every admissible enumeration so that these indices give nonunit factors.",
+      "quantifiers": "For each qualifying term there exist two natural-number indices, each strictly greater than one.",
+      "scope_and_credit": "This is the conclusion of Kurkov’s OEIS COMMENTS paragraph 3. The later TrureTuring theorem proves the same factorization direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A square of a sequence term at an index greater than one is an admissible factorization pattern whenever it equals the composite term.",
+      "clause": "factor-indices-may-coincide",
+      "conclusion": "The existential conjunction requires the index bounds and the product equation. Its witnesses can use a repeated factor.",
+      "definitions": "Both factors use applications of the given enumeration. If the indices coincide, the product is the square of that term.",
+      "dependencies": "Natural multiplication and the same one-based exact enumeration suffice to interpret the equality with a repeated index.",
+      "hypotheses": "The separate strict bounds on i and j leave their mutual order and equality unrestricted.",
+      "nonvacuity": "The source data includes nine and its example gives a(2)=3. The factorization nine equals three squared illustrates the role of equal indices.",
+      "quantifiers": "The two existential index variables can independently take any natural value greater than one, including the same value.",
+      "scope_and_credit": "Kurkov’s original factorization clause only bounds each index below. The allowance for equal indices is explicit in the frozen assumptions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72e39fb32a49566320842e2a21862352f3dad8e04f764c077f1707320aa74178",
+  "repository": "lean4human/L4H-20261210-141942-ECC1-KurkovA248667CompositeFactorization",
+  "reviewer_operation": "site-review-EnGuASm8ugB_mj1gdwlPTuOPwOmGsQZoJZd9Wp9aQf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry’s sole explicit conjecture is COMMENTS paragraph 3. The audit uses NAME, OFFSET, COMMENTS paragraph 1 and EXAMPLE to check the polynomial and one-based exact range, then accounts for the existence obligation, every guard and the whole factorization conclusion. The excluded-prime and asymptotic questions occur separately in the fixed TrureTuring archive.",
+  "source_digest": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17",
+  "target_id": "proposition"
+}

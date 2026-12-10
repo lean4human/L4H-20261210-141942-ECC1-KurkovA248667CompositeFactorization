@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, form the integer polynomial\n\n$$\nP_n(X)=\\sum_{j=0}^{n-1}\\prod_{i=j+1}^{n-1}(nX+i).\n$$\n\nThis is the numerator of the sum in OEIS A248667 when written over the specified denominator $\\prod_{i=1}^{n-1}(nX+i)$. Put",
+      "id": "full-denominator-polynomial",
+      "lean_fragment": "noncomputable def KurkovA248667.sourcePolynomial (n : ℕ) : ℤ[X] :=\n  ∑ j ∈ Finset.range n,\n    ∏ i ∈ Finset.Ico (j + 1) n, (C (n : ℤ) * X + C (i : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An empty product equals $1$. The numerator is formed using the stated full denominator, before any cancellation.",
+      "id": "empty-product-and-pre-cancellation",
+      "lean_fragment": "  ∑ j ∈ Finset.range n,\n    ∏ i ∈ Finset.Ico (j + 1) n, (C (n : ℤ) * X + C (i : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA=\\{n\\ge 1:\\;P_n\\text{ has relatively prime integer coefficients}\\}.\n$$",
+      "id": "primitive-selection",
+      "lean_fragment": "    ∀ n : ℕ, (∃ k : ℕ, 0 < k ∧ a k = n) ↔\n      0 < n ∧ (KurkovA248667.sourcePolynomial n).IsPrimitive",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The enumeration uses positive indices, with auxiliary value $a(0)=0$ in Lean. It is strictly increasing and its positive-index range equals $A$.",
+      "id": "one-based-exact-increasing-enumeration",
+      "lean_fragment": "def KurkovA248667.IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 0 = 0 ∧ StrictMono a ∧\n    ∀ n : ℕ, (∃ k : ℕ, 0 < k ∧ a k = n) ↔\n      0 < n ∧ (KurkovA248667.sourcePolynomial n).IsPrimitive",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that an increasing enumeration $a(1),a(2),\\ldots$ of exactly $A$ exists",
+      "id": "enumeration-exists",
+      "lean_fragment": "(∃ a : ℕ → ℕ, KurkovA248667.IsSourceSequence a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such enumeration, each composite term $a(k)$ with $k\\ge 1$ can be written as",
+      "id": "all-positive-composite-terms",
+      "lean_fragment": "    ∀ a : ℕ → ℕ, KurkovA248667.IsSourceSequence a →\n      ∀ k : ℕ, 0 < k → 1 < a k → ¬ Nat.Prime (a k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(k)=a(i)a(j),\\qquad i>1,\\quad j>1.\n$$",
+      "id": "factorization-with-both-indices-over-one",
+      "lean_fragment": "∃ i : ℕ, ∃ j : ℕ, 1 < i ∧ 1 < j ∧ a k = a i * a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $i,j$ may be equal.",
+      "id": "factor-indices-may-coincide",
+      "lean_fragment": "∃ i : ℕ, ∃ j : ℕ, 1 < i ∧ 1 < j ∧ a k = a i * a j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full unreduced numerator, the exact one-based enumeration, and the universal internal factorization law. It explicitly requires an admissible enumeration to exist.",
+      "credit": "Clark Kimberling introduced OEIS A248667 on 11 October 2014. Mikhail Kurkov stated the conjecture on 9 April 2022. The cited fixed TrureTuring declaration later proved the complete registered target.",
+      "motivation": "The sequence selects integers through a coefficient condition on a polynomial family. Kurkov asks whether composite members factor within that same sequence.",
+      "statement": "For each positive integer $n$, form the integer polynomial\n\n$$\nP_n(X)=\\sum_{j=0}^{n-1}\\prod_{i=j+1}^{n-1}(nX+i).\n$$\n\nThis is the numerator of the sum in OEIS A248667 when written over the specified denominator $\\prod_{i=1}^{n-1}(nX+i)$. Put\n\n$$\nA=\\{n\\ge 1:\\;P_n\\text{ has relatively prime integer coefficients}\\}.\n$$\n\nThe conjecture asserts that an increasing enumeration $a(1),a(2),\\ldots$ of exactly $A$ exists and that, for every such enumeration, each composite term $a(k)$ with $k\\ge 1$ can be written as\n\n$$\na(k)=a(i)a(j),\\qquad i>1,\\quad j>1.\n$$",
+      "title": "Kurkov's conjecture on composite terms of OEIS A248667"
+    },
+    "zh": {
+      "contribution": "冻结命题保留约分前的分子、从正下标开始的严格递增精确枚举及对每个合数项的分解结论，并明确要求至少存在一个合法枚举。",
+      "credit": "Clark Kimberling 于 2014 年 10 月 11 日建立 OEIS A248667 条目。Mikhail Kurkov 于 2022 年 4 月 9 日提出猜想。所引固定版本的 TrureTuring 声明后来证明了完整冻结命题。",
+      "motivation": "该数列按指定整系数多项式的系数最大公约数筛选正整数。Kurkov 询问其中的合数能否分解为同一数列的两项。",
+      "statement": "对每个正整数 $n$，构造整系数多项式\n\n$$\nP_n(X)=\\sum_{j=0}^{n-1}\\prod_{i=j+1}^{n-1}(nX+i).\n$$\n\n它是 OEIS A248667 中的和式通分到指定分母 $\\prod_{i=1}^{n-1}(nX+i)$ 后所得的分子。令\n\n$$\nA=\\{n\\ge 1:\\;P_n\\text{ 的整系数的最大公约数为 }1\\}.\n$$\n\n猜想断言，恰好枚举 $A$ 的严格递增数列 $a(1),a(2),\\ldots$ 存在，而且对任意这样的枚举，每个满足 $k\\ge 1$ 的合数项 $a(k)$ 都可以写成\n\n$$\na(k)=a(i)a(j),\\qquad i>1,\\quad j>1.\n$$",
+      "title": "Kurkov 关于 OEIS A248667 合数项分解的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141942-ECC1-KurkovA248667CompositeFactorization",
+  "review_scope": {
+    "boundary_cases": "The empty product makes P₁ one. Index zero is auxiliary. One and primes fall outside the composite guard. The two factor indices are allowed to coincide.",
+    "correspondence": {
+      "conclusion": "For each qualifying term of each admissible enumeration, there are two indices above one whose sequence values multiply to that term. An admissible enumeration must also exist.",
+      "correspondence": "The polynomial intervals, coefficient ring, primitive predicate, exact range, composite guard and factor-index bounds match the frozen prose and its OEIS source.",
+      "definitions": "The polynomial is the unreduced numerator from COMMENTS paragraph 1. A consists of positive n with gcd one for all integer coefficients. Its enumeration has an exact positive range.",
+      "hypotheses": "The hypotheses specify an admissible enumeration, a positive k, and a value a(k) greater than one that is nonprime. The numerator uses the complete denominator fixed by the entry.",
+      "reviewer": "site-review-EnGuASm8ugB_mj1gdwlPTuOPwOmGsQZoJZd9Wp9aQf4",
+      "scope": "The source explicitly asks about composite factorization and presupposes the sequence. The frozen target also requires existence of the exact enumeration. The later cited theorem proves both conjuncts.",
+      "source_statement": "OEIS A248667 COMMENTS paragraph 3 asks whether any composite term is a product a(i)a(j) with both indices greater than one, in at least one way."
+    },
+    "dependencies": "The target uses Mathlib polynomial content, natural numbers and finite products. The fixed TrureTuring declaration supplies the proposed proof citation.",
+    "domains": "Natural numbers index the polynomial family and the enumeration. The polynomial has integer coefficients. Source values and source indices are positive, and factor indices exceed one.",
+    "nonvacuity": "The target requires a strictly increasing enumeration of the exact positive range. The cited upstream declaration proves that conjunct together with the full conjecture.",
+    "preparer": "site-publication-258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
+    "reviewer": "site-review-EnGuASm8ugB_mj1gdwlPTuOPwOmGsQZoJZd9Wp9aQf4",
+    "source_sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17",
+    "target_digest": "7b4ee407dfefbc5d4b6638326b9721fe976e4fd3eae08561131ce6e52f006c32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A248667, revision 53 as recorded in the TrureTuring archive, COMMENTS paragraph 3 (Mikhail Kurkov, Apr 09 2022). The NAME, OFFSET (1,2), COMMENTS paragraph 1 and EXAMPLE define the polynomial and the increasing sequence.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling introduced A248667 on 11 October 2014. Mikhail Kurkov posed the composite-term conjecture on 9 April 2022. TrureTuring subsequently proved the full claim at the cited revision, including existence of the exact increasing enumeration and factorization for every admissible enumeration.",
+    "revision": "258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
+    "sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17"
+  },
+  "source_digest": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17",
+  "sources": {
+    "README.md": {
+      "sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Polynomial.Content\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Data.Nat.Prime.Int\nimport Mathlib.Data.Nat.Nth\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- Numerator over the full denominator in OEIS A248667. -/\nnoncomputable def KurkovA248667.sourcePolynomial (n : ℕ) : ℤ[X] :=\n  ∑ j ∈ Finset.range n,\n    ∏ i ∈ Finset.Ico (j + 1) n, (C (n : ℤ) * X + C (i : ℤ))\n\n/-- The strictly increasing enumeration, indexed from one with an auxiliary zero. -/\ndef KurkovA248667.IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 0 = 0 ∧ StrictMono a ∧\n    ∀ n : ℕ, (∃ k : ℕ, 0 < k ∧ a k = n) ↔\n      0 < n ∧ (KurkovA248667.sourcePolynomial n).IsPrimitive\n\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, KurkovA248667.IsSourceSequence a) ∧\n    ∀ a : ℕ → ℕ, KurkovA248667.IsSourceSequence a →\n      ∀ k : ℕ, 0 < k → 1 < a k → ¬ Nat.Prime (a k) →\n        ∃ i : ℕ, ∃ j : ℕ, 1 < i ∧ 1 < j ∧ a k = a i * a j\n",
+    "state": "preparing",
+    "target_digest": "7b4ee407dfefbc5d4b6638326b9721fe976e4fd3eae08561131ce6e52f006c32"
+  },
+  "target_id": "proposition"
+}

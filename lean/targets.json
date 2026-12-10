@@ -24,6 +24,30 @@
           "value": "该猜想研究由多项式系数的最大公约数选出的整数集合的乘法结构，断言其中每个合数都能分解为两个大于 1 的集合成员。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty product makes P₁ one. Index zero is auxiliary. One and primes fall outside the composite guard. The two factor indices are allowed to coincide.",
+        "correspondence": {
+          "conclusion": "For each qualifying term of each admissible enumeration, there are two indices above one whose sequence values multiply to that term. An admissible enumeration must also exist.",
+          "correspondence": "The polynomial intervals, coefficient ring, primitive predicate, exact range, composite guard and factor-index bounds match the frozen prose and its OEIS source.",
+          "definitions": "The polynomial is the unreduced numerator from COMMENTS paragraph 1. A consists of positive n with gcd one for all integer coefficients. Its enumeration has an exact positive range.",
+          "hypotheses": "The hypotheses specify an admissible enumeration, a positive k, and a value a(k) greater than one that is nonprime. The numerator uses the complete denominator fixed by the entry.",
+          "reviewer": "site-review-EnGuASm8ugB_mj1gdwlPTuOPwOmGsQZoJZd9Wp9aQf4",
+          "scope": "The source explicitly asks about composite factorization and presupposes the sequence. The frozen target also requires existence of the exact enumeration. The later cited theorem proves both conjuncts.",
+          "source_statement": "OEIS A248667 COMMENTS paragraph 3 asks whether any composite term is a product a(i)a(j) with both indices greater than one, in at least one way."
+        },
+        "dependencies": "The target uses Mathlib polynomial content, natural numbers and finite products. The fixed TrureTuring declaration supplies the proposed proof citation.",
+        "domains": "Natural numbers index the polynomial family and the enumeration. The polynomial has integer coefficients. Source values and source indices are positive, and factor indices exceed one.",
+        "evidence": {
+          "audit_sha256": "f2b9bec1f04be587b66e49f2bfb26317f5812a6b85c65eedb6cc8ccbb56f1072",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72e39fb32a49566320842e2a21862352f3dad8e04f764c077f1707320aa74178"
+        },
+        "nonvacuity": "The target requires a strictly increasing enumeration of the exact positive range. The cited upstream declaration proves that conjunct together with the full conjecture.",
+        "preparer": "site-publication-258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
+        "reviewer": "site-review-EnGuASm8ugB_mj1gdwlPTuOPwOmGsQZoJZd9Wp9aQf4",
+        "source_sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17",
+        "target_digest": "7b4ee407dfefbc5d4b6638326b9721fe976e4fd3eae08561131ce6e52f006c32"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
         "sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b4ee407dfefbc5d4b6638326b9721fe976e4fd3eae08561131ce6e52f006c32"
     }
   }
