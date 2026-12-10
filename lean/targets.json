@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141942-ECC1-KurkovA248667CompositeFactorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, form the integer polynomial\n\n$$\nP_n(X)=\\sum_{j=0}^{n-1}\\prod_{i=j+1}^{n-1}(nX+i).\n$$\n\nThis is the numerator of the sum in OEIS A248667 when written over the specified denominator $\\prod_{i=1}^{n-1}(nX+i)$. Put\n\n$$\nA=\\{n\\ge 1:\\;P_n\\text{ has relatively prime integer coefficients}\\}.\n$$\n\nThe conjecture asserts that an increasing enumeration $a(1),a(2),\\ldots$ of exactly $A$ exists and that, for every such enumeration, each composite term $a(k)$ with $k\\ge 1$ can be written as\n\n$$\na(k)=a(i)a(j),\\qquad i>1,\\quad j>1.\n$$",
+          "title": "Kurkov's conjecture on composite terms of OEIS A248667",
+          "value": "The conjecture concerns the multiplicative structure of integers selected through the coefficient content of a polynomial family. It asserts that every composite member can be split into two members greater than one."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，构造整系数多项式\n\n$$\nP_n(X)=\\sum_{j=0}^{n-1}\\prod_{i=j+1}^{n-1}(nX+i).\n$$\n\n它是 OEIS A248667 中的和式通分到指定分母 $\\prod_{i=1}^{n-1}(nX+i)$ 后所得的分子。令\n\n$$\nA=\\{n\\ge 1:\\;P_n\\text{ 的整系数的最大公约数为 }1\\}.\n$$\n\n猜想断言，恰好枚举 $A$ 的严格递增数列 $a(1),a(2),\\ldots$ 存在，而且对任意这样的枚举，每个满足 $k\\ge 1$ 的合数项 $a(k)$ 都可以写成\n\n$$\na(k)=a(i)a(j),\\qquad i>1,\\quad j>1.\n$$",
+          "title": "Kurkov 关于 OEIS A248667 合数项分解的猜想",
+          "value": "该猜想研究由多项式系数的最大公约数选出的整数集合的乘法结构，断言其中每个合数都能分解为两个大于 1 的集合成员。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A248667, revision 53 as recorded in the TrureTuring archive, COMMENTS paragraph 3 (Mikhail Kurkov, Apr 09 2022). The NAME, OFFSET (1,2), COMMENTS paragraph 1 and EXAMPLE define the polynomial and the increasing sequence.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling introduced A248667 on 11 October 2014. Mikhail Kurkov posed the composite-term conjecture on 9 April 2022. TrureTuring subsequently proved the full claim at the cited revision, including existence of the exact increasing enumeration and factorization for every admissible enumeration.",
+        "revision": "258ab7b3d983d2e81bd23fa1996631eac85fd9e7",
+        "sha256": "2be433f344939139824bdb40fed7cafe470993824aeb1188191fb21a2d497f17"
+      },
+      "state": "preparing",
+      "target_digest": "7b4ee407dfefbc5d4b6638326b9721fe976e4fd3eae08561131ce6e52f006c32"
+    }
+  }
 }
